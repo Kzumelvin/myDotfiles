@@ -2,7 +2,7 @@
   "model": "opus",
   "statusLine": {
     "type": "command",
-    "command": "/opt/homebrew/bin/node ~/.config/herdr-app/mods/agent-usage/claude-statusline.mjs -- bash ~/.claude/statusline-command.sh"
+    "command": "bash ~/.claude/statusline.sh"
   },
   "theme": "dark",
   "agentPushNotifEnabled": true,

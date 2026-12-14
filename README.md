@@ -27,6 +27,7 @@ organisiert. Jeder Ordner spiegelt dabei die Struktur relativ zu `$HOME` wider:
 ├── claude/
     └── .claude/
         ├── settings.json          # -> ~/.claude/settings.json
+        ├── statusline.sh          # -> ~/.claude/statusline.sh
         └── statusline-command.sh  # -> ~/.claude/statusline-command.sh
 ├── codex/
 │   └── .codex/
@@ -50,7 +51,7 @@ organisiert. Jeder Ordner spiegelt dabei die Struktur relativ zu `$HOME` wider:
 ```
 
 Das `claude`-Paket enthält bewusst nur die eigene Statusline-Konfiguration
-(`settings.json`, `statusline-command.sh`) und keine der übrigen, teils
+(`settings.json`, `statusline.sh`, `statusline-command.sh`) und keine der übrigen, teils
 sensiblen oder lokalen Dateien unter `~/.claude` (z. B. `.credentials.json`,
 `history.jsonl`, `sessions/`).
 
@@ -127,6 +128,7 @@ Vorhandene Konfigurationen sollten zunächst gesichert werden:
 mv ~/.config/nvim ~/.config/nvim.bak
 mv ~/.tmux.conf ~/.tmux.conf.bak
 mv ~/.claude/settings.json ~/.claude/settings.json.bak
+mv ~/.claude/statusline.sh ~/.claude/statusline.sh.bak
 mv ~/.claude/statusline-command.sh ~/.claude/statusline-command.sh.bak
 mv ~/.codex/config.toml ~/.codex/config.toml.bak
 mv ~/.config/herdr/config.toml ~/.config/herdr/config.toml.bak
@@ -230,6 +232,11 @@ Der tmux-Präfix wurde von `Ctrl-b` auf `Ctrl-x` geändert.
 Zusätzlich ist die Mausunterstützung aktiviert.
 
 ## Claude-Code-Statusline
+
+Claude Code ruft `claude/.claude/statusline.sh` auf. Ist die Herdr-App mit dem
+`agent-usage`-Mod installiert, leitet das Skript die Eingabe über dessen Helfer
+(der die Limits für die App speichert), sonst ruft es `statusline-command.sh`
+direkt auf. So funktioniert dieselbe `settings.json` unter macOS und Linux.
 
 `claude/.claude/statusline-command.sh` zeigt in der Claude-Code-Statusline:
 
