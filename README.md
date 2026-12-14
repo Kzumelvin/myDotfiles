@@ -33,8 +33,10 @@ organisiert. Jeder Ordner spiegelt dabei die Struktur relativ zu `$HOME` wider:
 │       └── config.toml            # -> ~/.codex/config.toml
 ├── herdr/
 │   └── .config/
-│       └── herdr/
-│           └── config.toml        # -> ~/.config/herdr/config.toml
+│       ├── herdr/
+│       │   └── config.toml        # -> ~/.config/herdr/config.toml
+│       └── herdr-core/
+│           └── config.toml        # -> ~/.config/herdr-core/config.toml
 ├── bin/
 │   └── .local/
 │       └── bin/
@@ -56,7 +58,9 @@ Das `codex`-Paket enthält ebenfalls nur die eigentliche Konfiguration
 (`config.toml`). Zugangsdaten, Sitzungsverläufe, Datenbanken, Logs, Caches und
 lokale Skills unter `~/.codex` bleiben bewusst außerhalb des Repositories.
 
-Das `herdr`-Paket enthält nur `config.toml`. Logs, Sockets und
+Das `herdr`-Paket enthält nur die beiden `config.toml`: die des Terminal-Programms
+`herdr` und die von `herdr-core`, über das die Herdr-App ihre Terminals startet
+(dort ist fish als Standard-Shell gesetzt). Logs, Sockets und
 Sitzungs-Snapshots unter `~/.config/herdr` bleiben lokal.
 
 Die Neovim-Konfiguration basiert auf AstroNvim v6. `lazy.nvim` wird beim ersten
@@ -126,6 +130,7 @@ mv ~/.claude/settings.json ~/.claude/settings.json.bak
 mv ~/.claude/statusline-command.sh ~/.claude/statusline-command.sh.bak
 mv ~/.codex/config.toml ~/.codex/config.toml.bak
 mv ~/.config/herdr/config.toml ~/.config/herdr/config.toml.bak
+mv ~/.config/herdr-core/config.toml ~/.config/herdr-core/config.toml.bak
 ```
 
 Nicht vorhandene Dateien oder Verzeichnisse können dabei einfach übersprungen
